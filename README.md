@@ -29,6 +29,14 @@ The `V_EMP_JOB_HISTORY` view reproduces the demo's history panel for Molly:
 
 The demo also lists Default Overtime Compensation Variant on the second 2017 record. That field is left out of this model.
 
+SuccessFactors history panel in the demo instance:
+
+![SuccessFactors Job Information history panel](docs/successfactors-history-panel.jpg)
+
+The same history rebuilt by `V_EMP_JOB_HISTORY`, from a local test run:
+
+![Change history view output](docs/change-history-view.png)
+
 ## Run it on SAP HANA Cloud
 
 1. Sign up for an SAP BTP trial account and add the SAP HANA Cloud free tier service.
