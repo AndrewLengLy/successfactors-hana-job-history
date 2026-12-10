@@ -1,6 +1,7 @@
 -- Seed data. Molly Huddleston's three Job Information records, approval trail,
 -- org codes and pay grade come from a SuccessFactors demo instance (BestRun) captured 8 Dec 2026.
 -- Her team's names come from the same instance; their job histories are sample data.
+-- Priya Nair and Luis Ortega are invented sample employees who left, so the turnover views have separations to count.
 
 INSERT INTO FO_DEPARTMENT VALUES ('5000100', 'R&D Leadership', 'RES_DEV');
 INSERT INTO FO_DEPARTMENT VALUES ('5000131', 'Market Research', 'RES_DEV');
@@ -16,6 +17,7 @@ INSERT INTO FO_JOB_CLASSIFICATION VALUES ('50071010', 'Research Assistant');
 INSERT INTO FO_JOB_CLASSIFICATION VALUES ('50071020', 'Market Researcher');
 INSERT INTO FO_JOB_CLASSIFICATION VALUES ('50071025', 'Senior Market Researcher');
 INSERT INTO FO_JOB_CLASSIFICATION VALUES ('50071030', 'Market Analyst');
+INSERT INTO FO_JOB_CLASSIFICATION VALUES ('50071040', 'Data Scientist');
 
 INSERT INTO FO_PAY_GRADE VALUES ('GR-08', 'Salary Grade 8', 8);
 INSERT INTO FO_PAY_GRADE VALUES ('GR-09', 'Salary Grade 9', 9);
@@ -30,6 +32,7 @@ INSERT INTO FO_EVENT_REASON VALUES ('PROMO', 'Promotion', 'PROMOTION');
 INSERT INTO FO_EVENT_REASON VALUES ('TRANDEPT', 'Transfer to new department', 'TRANSFER');
 INSERT INTO FO_EVENT_REASON VALUES ('LOAPERS', 'Personal leave', 'LOA');
 INSERT INTO FO_EVENT_REASON VALUES ('RETLOA', 'Return from leave', 'RETURN_LOA');
+INSERT INTO FO_EVENT_REASON VALUES ('TERMRES', 'Resignation', 'TERMINATION');
 
 INSERT INTO EMPLOYEE VALUES ('1001', 'Jerry', 'Choate', '2012-04-01');
 INSERT INTO EMPLOYEE VALUES ('1002', 'Molly', 'Huddleston', '2017-01-01');
@@ -39,6 +42,10 @@ INSERT INTO EMPLOYEE VALUES ('1103', 'Marty', 'Goodman', '2019-09-16');
 INSERT INTO EMPLOYEE VALUES ('1104', 'Rhonda', 'Brown', '2021-01-04');
 INSERT INTO EMPLOYEE VALUES ('1105', 'Samuel', 'Rodriguez', '2023-10-02');
 INSERT INTO EMPLOYEE VALUES ('1106', 'William Anthony', 'Skinner', '2018-05-14');
+INSERT INTO EMPLOYEE VALUES ('1107', 'Geoff', 'Hill', '2020-06-01');
+INSERT INTO EMPLOYEE VALUES ('1108', 'Gregory', 'Owens', '2022-01-10');
+INSERT INTO EMPLOYEE VALUES ('1109', 'Priya', 'Nair', '2019-03-04');
+INSERT INTO EMPLOYEE VALUES ('1110', 'Luis', 'Ortega', '2021-09-07');
 
 INSERT INTO EMP_JOB VALUES ('1001', '2012-04-01', 1, '9999-12-31', 'HIRE', 'HIRNEW', 'A', '90001000', '2012-04-01', '10000', 'PRODS', 'RES_DEV', '5000100', '10000-0003', '10000_M1', NULL, '50070999', 'Head of R&D', 'GR-15', 'R', 40, 1, 'USA', 'NORM', 'Data Migration', '2016-12-15 08:00:00', 'Import');
 INSERT INTO EMP_JOB VALUES ('1002', '2017-01-01', 1, '2017-01-01', 'HIRE', 'HIRNEW', 'A', '90001002', NULL, '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', NULL, '50070999', 'Marketing Manager', 'GR-12', 'R', 40, 1, NULL, NULL, 'Data Migration', '2016-12-15 08:00:00', 'Import');
@@ -57,6 +64,12 @@ INSERT INTO EMP_JOB VALUES ('1105', '2023-10-02', 1, '2025-09-30', 'HIRE', 'HIRN
 INSERT INTO EMP_JOB VALUES ('1105', '2025-10-01', 1, '9999-12-31', 'PROMOTION', 'PROMO', 'A', '90001115', '2025-10-01', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071020', 'Market Researcher', 'GR-09', 'R', 40, 1, 'USA', 'NORM', 'Molly Huddleston', '2025-09-12 11:25:00', 'Manager Self-Service');
 INSERT INTO EMP_JOB VALUES ('1106', '2018-05-14', 1, '2025-12-31', 'HIRE', 'HIRNEW', 'A', '90001106', '2018-05-14', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071020', 'Market Researcher', 'GR-09', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2018-05-07 09:00:00', 'Hire/Rehire');
 INSERT INTO EMP_JOB VALUES ('1106', '2026-01-01', 1, '9999-12-31', 'DATA_CHANGE', 'DATAFTE', 'A', '90001106', '2018-05-14', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071020', 'Market Researcher', 'GR-09', 'R', 32, 0.8, 'USA', 'NORM', 'Molly Huddleston', '2025-12-10 10:15:00', 'Manager Self-Service');
+INSERT INTO EMP_JOB VALUES ('1107', '2020-06-01', 1, '9999-12-31', 'HIRE', 'HIRNEW', 'A', '3000979', '2020-06-01', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071040', 'Data Scientist', 'GR-12', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2020-05-26 09:00:00', 'Hire/Rehire');
+INSERT INTO EMP_JOB VALUES ('1108', '2022-01-10', 1, '9999-12-31', 'HIRE', 'HIRNEW', 'A', '3000978', '2022-01-10', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071030', 'Market Analyst', 'GR-10', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2022-01-03 10:00:00', 'Hire/Rehire');
+INSERT INTO EMP_JOB VALUES ('1109', '2019-03-04', 1, '2023-08-31', 'HIRE', 'HIRNEW', 'A', '90001107', '2019-03-04', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071020', 'Market Researcher', 'GR-09', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2019-02-25 09:30:00', 'Hire/Rehire');
+INSERT INTO EMP_JOB VALUES ('1109', '2023-09-01', 1, '9999-12-31', 'TERMINATION', 'TERMRES', 'T', '90001107', '2019-03-04', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071020', 'Market Researcher', 'GR-09', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2023-08-18 15:00:00', 'HR Admin');
+INSERT INTO EMP_JOB VALUES ('1110', '2021-09-07', 1, '2025-06-30', 'HIRE', 'HIRNEW', 'A', '90002002', '2021-09-07', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071010', 'Research Assistant', 'GR-08', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2021-08-30 11:15:00', 'Hire/Rehire');
+INSERT INTO EMP_JOB VALUES ('1110', '2025-07-01', 1, '9999-12-31', 'TERMINATION', 'TERMRES', 'T', '90002002', '2021-09-07', '10000', 'PRODS', 'RES_DEV', '5000131', '10000-0003', '10000_M2', '1002', '50071010', 'Research Assistant', 'GR-08', 'R', 40, 1, 'USA', 'NORM', 'Angela Rice', '2025-06-16 14:40:00', 'HR Admin');
 
 INSERT INTO WF_APPROVAL VALUES ('1002', '2025-01-01', 1, 1, 'INITIATE', 'Aanya Singh', NULL, '2025-05-21 01:10:00');
 INSERT INTO WF_APPROVAL VALUES ('1002', '2025-01-01', 1, 2, 'APPROVE', 'Aanya Singh', 'Angela Rice', '2025-05-21 01:11:00');
